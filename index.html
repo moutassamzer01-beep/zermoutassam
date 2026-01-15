@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>أرشيف زروال التاريخي</title>
+    
+    <!-- Meta tags for mobile experience (Android & iPhone) -->
+    <meta name="theme-color" content="#1a0f0a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="أرشيف زروال" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --parchment: #f4e4bc;
+        --deep-brown: #2c1810;
+        --gold: #c5a059;
+        /* Safe areas for iPhone notches */
+        --safe-top: env(safe-area-inset-top);
+        --safe-bottom: env(safe-area-inset-bottom);
+      }
+      
+      * {
+        -webkit-tap-highlight-color: transparent;
+        user-select: none; /* Prevent accidental text selection on mobile */
+      }
+
+      input, textarea {
+        user-select: text; /* Allow selection in inputs */
+      }
+
+      body {
+        font-family: 'Cairo', sans-serif;
+        background-color: #1a0f0a;
+        color: #2c1810;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
+      
+      .font-amiri { font-family: 'Amiri', serif; }
+      
+      /* خلفية ورقية احترافية */
+      .bg-manuscript {
+        background-image: 
+          linear-gradient(rgba(26, 15, 10, 0.85), rgba(26, 15, 10, 0.85)),
+          url('https://www.transparenttextures.com/patterns/pinstriped-suit.png'),
+          url('https://img.freepik.com/free-photo/old-yellow-paper-texture_23-2148159151.jpg');
+        background-size: cover;
+        background-attachment: fixed;
+      }
+
+      .parchment-card {
+        background: var(--parchment);
+        background-image: url("https://www.transparenttextures.com/patterns/handmade-paper.png");
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 60px rgba(139, 69, 19, 0.15);
+        border: 1px solid rgba(197, 160, 89, 0.3);
+      }
+
+      /* تحسين استجابة الأزرار واللمس */
+      .premium-btn:active {
+        transform: scale(0.95);
+        transition: transform 0.1s;
+      }
+
+      @keyframes float-slow {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(0.5deg); }
+      }
+      .animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+
+      @keyframes shimmer {
+        0% { transform: translateX(-150%) skewX(-20deg); }
+        100% { transform: translateX(150%) skewX(-20deg); }
+      }
+      .animate-shimmer {
+        animation: shimmer 3s infinite ease-in-out;
+      }
+
+      /* Scrollbar Styling for PC */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a0f0a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c5a059;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #e6c17a;
+      }
+
+      /* Fix for mobile keyboard pushing content */
+      @media screen and (max-height: 600px) {
+        .mobile-hide-on-keyboard {
+          display: none;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-manuscript">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
